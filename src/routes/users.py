@@ -62,3 +62,18 @@ def validate():
         return jsonify({"msg": "Token has expired"}), 401
     except jwt.InvalidTokenError:
         return jsonify({"msg": "Invalid token"}), 401
+    
+
+@users_bp.route('/user_exists', methods=['POST'])
+def user_exists():
+    data = request.get_json()
+    username = data.get('username')
+
+    if not username:
+        return jsonify({"msg": "Username is required"}), 400
+
+    user = user_service.find_user_by_username(username)
+    if user:
+        return jsonify({"exists": True}), 200
+    else:
+        return jsonify({"exists": False}), 200

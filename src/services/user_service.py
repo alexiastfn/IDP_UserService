@@ -32,3 +32,6 @@ class UserService:
     def validate_and_get_username(self):
         current_user = get_jwt_identity()
         return current_user
+    
+    def find_user_by_username(self, username):
+        return User.query.filter_by(username=username).first()
